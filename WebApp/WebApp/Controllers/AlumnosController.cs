@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using WebApp.Model;
+using WebApp.Models;
 
 [Route("api/[controller]")]
 [ApiController]
@@ -26,7 +26,12 @@ public class AlumnosController : ControllerBase
         var consulta = _context.Alumnos.AsQueryable();
         if (!string.IsNullOrEmpty(parametros.buscar))
         {
-            consulta = consulta.Where(alumno => alumno.nombre.MemoryExtensions.Contains(parametros.buscar));
+            consulta = consulta.Where(alumno => alumno.nombre.Contains(parametros.buscar));
+        }
+        if (!string.IsNullOrEmpty(parametros.buscar) && consulta.Count() <= 0)
+        {
+            consulta = _context.Alumnos.AsQueryable();
+            consulta = consulta.Where(alumno => alumno.codigo.Contains(parametros.buscar));
         }
         return await consulta.ToListAsync();
     }
@@ -73,7 +78,7 @@ public class AlumnosController : ControllerBase
             }
         }
 
-        return NoContent();
+        return CreatedAtAction("GetAlumno", new { idalumno = alumno.idAlumno }, alumno);
     }
 
     // POST: api/Alumno

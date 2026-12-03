@@ -1,4 +1,4 @@
-﻿namespace WebApp.Model
+﻿namespace WebApp.Models
 {
     public class AlumnoBusquedaParametros
     {

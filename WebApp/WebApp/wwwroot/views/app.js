@@ -25,12 +25,12 @@ function cerrarventana(){
     });
 }
 
-async function obtenerAlumnos(buscar = '') {
-    const respuesta = await fetch(`api/Alumnos?buscar=${buscar}`); {
+async function obtenerDatos(buscar = ''), form = 'Alumnos' {
+    const respuesta = await fetch(`api/${form}/buscar?buscar=${buscar}`, {
         method: 'GET',
             header: { "content-type": "application/json" }
 
     });
-    alumnos = await respuesta.json();
-    return alumnos;
+    datos = await respuesta.json();
+    return datos;
 }
