@@ -1,20 +1,19 @@
 ﻿using System.ComponentModel.DataAnnotations;
-namespace WebApp.Model
+namespace WebApp.Models
 {
+    //UI = Interfaz de Usuario => parte visible
+    //UX = Experiencia de Usuario, intuitivo, facil y rapido
     public class Alumno
     {
         [Key]
-
         public int idAlumno { get; set; }
 
-        public int codigo { get; set; }
-
-        public int nombre { get; set; }
-
-        public int direccion { get; set; }
-
-        public int telefono { get; set; }
-
-        public int email { get; set; }
+        public string codigo { get; set; }
+        public string nombre { get; set; }
+        public string direccion { get; set; }
+        public string telefono { get; set; }
+        public string email { get; set; }
+        //Relacion con la tabla matricula
+        public ICollection<Matricula> Matriculas { get; set; }
     }
 }
